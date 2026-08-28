@@ -1,0 +1,2 @@
+FLASK_APP=flask_workout_logger
+FLASK_DEBUG=1
