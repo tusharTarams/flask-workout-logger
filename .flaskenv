@@ -1,2 +1,2 @@
-FLASK_APP=flask_workout_logger
+FLASK_APP=__init__.py
 FLASK_DEBUG=1
