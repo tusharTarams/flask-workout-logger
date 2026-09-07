@@ -1,15 +1,15 @@
-from flask import Blueprint
+from flask import Blueprint, render_template, url_for
 
 auth = Blueprint('auth', __name__)
 
 @auth.route('/signup')
 def signup():
-    return "signup"
+    return render_template('signup.html')
 
 
 @auth.route('/login')
 def login():
-    return "login"
+    return render_template('login.html')
 
 
 @auth.route('/logout')
