@@ -1,3 +1,6 @@
 env/
 __pycache__/
 *.pyc
+
+# Ignore the Flask instance folder (contains local SQLite databases)
+instance/
