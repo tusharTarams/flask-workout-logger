@@ -1,4 +1,7 @@
 from flask import Blueprint, render_template, url_for, request, redirect
+from .models import User
+from werkzeug.security import generate_password_hash
+from . import db
 
 auth = Blueprint('auth', __name__)
 
@@ -12,6 +15,15 @@ def signup_post():
     name = request.form.get('name')
     email = request.form.get('email')
     password = request.form.get('password')
+
+    # check user is already signed up or not
+    user = User.query.filter_by(email=email).first()
+    if user:
+        print('User already exists!')
+
+    new_user = User(email=email, name=name, password=generate_password_hash(password=password))
+    db.session.add(new_user)
+    db.session.commit()
 
     print(name, email, password)
 
