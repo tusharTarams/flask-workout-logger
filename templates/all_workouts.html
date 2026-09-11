@@ -29,7 +29,7 @@
         <td>{{ workout.comment }}</td>
         <td>
           <a
-            href="#"
+            href="{{ url_for('main.update_workout', workout_id=workout.id) }}"
             class="btn btn-outline-primary"
             role="button"
           >
@@ -38,7 +38,7 @@
         </td>
         <td>
           <a
-            href="#"
+            href="{{ url_for('main.delete_workout', workout_id=workout.id) }}"
             class="btn btn-outline-danger"
             role="button"
           >
