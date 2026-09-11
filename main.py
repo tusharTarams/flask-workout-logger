@@ -36,16 +36,16 @@ def new_workout_post():
     db.session.add(workout)
     db.session.commit()
 
-    return redirect(url_for('main.get_all_workouts'))
+    return redirect(url_for('main.get_user_workouts'))
 
 
 @main.route('/all')
 @login_required
-def get_all_workouts():
+def get_user_workouts():
     user = User.query.filter_by(email=current_user.email).first_or_404()
     workouts = user.workouts
     print(user)
-    return render_template('all_workouts.html', workouts=workouts, user=user)
+    return render_template('user_workouts.html', workouts=workouts, user=user)
 
 
 @main.route('/workout/<int:workout_id>/update', methods=['GET', 'POST'])
@@ -57,7 +57,7 @@ def update_workout(workout_id):
         workout.pushups = request.form['pushups']
         workout.comment = request.form['comment']
         db.session.commit()
-        return redirect(url_for('main.get_all_workouts'))
+        return redirect(url_for('main.get_user_workouts'))
 
     return render_template('update_workout.html', workout=workout)
 
@@ -68,5 +68,5 @@ def delete_workout(workout_id):
     workout = Workout.query.get_or_404(workout_id)
     db.session.delete(workout)
     db.session.commit()
-    return redirect(url_for('main.get_all_workouts'))
+    return redirect(url_for('main.get_user_workouts'))
 

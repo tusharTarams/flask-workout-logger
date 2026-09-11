@@ -67,7 +67,7 @@
           {% if current_user.is_authenticated  %}
             <li class="nav-item active">
               <a
-                href="{{ url_for('main.get_all_workouts') }}"
+                href="{{ url_for('main.get_user_workouts') }}"
                 class="btn btn-outline-secondary"
                 role="button"
               >
